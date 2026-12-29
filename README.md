@@ -2,6 +2,8 @@
 
 A ProjectE addon for Minecraft 1.20.1 (Forge 47.4.29) that turns fluids into EMC, and EMC back into fluids.
 
+**[Download Fluid EMC 1.3.0](https://github.com/csdave420/FluidEMC/raw/main/builds/1.3.0/fluidemc-1.20.1-1.3.0.jar)** · [All builds](builds) · [Changelog](CHANGELOG.md)
+
 ![The Fluid EMC Link: four blocks, three of them showing the fluid they send out, and the menu to pick a fluid](docs/images/fluid-emc-link.png)
 
 | Block | What it does |
@@ -13,7 +15,10 @@ A ProjectE addon for Minecraft 1.20.1 (Forge 47.4.29) that turns fluids into EMC
 ## Installing
 
 1. Install Forge for Minecraft 1.20.1 and [ProjectE](https://www.curseforge.com/minecraft/mc-mods/projecte).
-2. Download the jar from [Releases](../../releases) and put it in your `mods` folder.
+2. Download [fluidemc-1.20.1-1.3.0.jar](https://github.com/csdave420/FluidEMC/raw/main/builds/1.3.0/fluidemc-1.20.1-1.3.0.jar) and put it in your `mods` folder.
+3. Remove any older Fluid EMC jar from that folder.
+
+SHA-256 of the jar: `9b0631a2a1511b7068d50d8860f37d354834f0d7bbfe6c69b49bb45f2d5b5d9e`
 
 On a server, the server and the players need the same version of the mod. If only you have it, you can still join, but the blocks won't exist there.
 
