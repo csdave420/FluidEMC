@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "tag": "forge:obsidian"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "G": {
+      "tag": "forge:glass"
+    },
+    "T": {
+      "item": "projecte:transmutation_table"
+    },
+    "D": {
+      "tag": "forge:gems/diamond"
+    }
+  },
+  "pattern": [
+    "OBO",
+    "GTG",
+    "ODO"
+  ],
+  "result": {
+    "item": "fluidemc:fluid_transmuter"
+  },
+  "show_notification": true
+}

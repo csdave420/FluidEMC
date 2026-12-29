@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "minecraft:lava_bucket"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    },
+    "G": {
+      "tag": "forge:glass"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    },
+    "T": {
+      "item": "projecte:transmutation_table"
+    },
+    "D": {
+      "tag": "forge:gems/diamond"
+    }
+  },
+  "pattern": [
+    "LGW",
+    "OTO",
+    "ODO"
+  ],
+  "result": {
+    "item": "fluidemc:fluid_table"
+  },
+  "show_notification": true
+}

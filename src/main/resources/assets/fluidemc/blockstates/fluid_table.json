@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "fluidemc:block/fluid_table"
+    }
+  }
+}

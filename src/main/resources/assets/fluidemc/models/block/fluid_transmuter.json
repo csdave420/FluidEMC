@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "fluidemc:block/fluid_transmuter_top",
+    "bottom": "fluidemc:block/fluid_transmuter_bottom",
+    "side": "fluidemc:block/fluid_transmuter_side"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "fluidemc:fluid_transmuter",
+    "fluidemc:fluid_table",
+    "fluidemc:fluid_link"
+  ]
+}

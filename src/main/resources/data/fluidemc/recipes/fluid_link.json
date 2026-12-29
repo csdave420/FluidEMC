@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "projecte:low_covalence_dust"
+    },
+    "M": {
+      "item": "projecte:medium_covalence_dust"
+    },
+    "H": {
+      "item": "projecte:high_covalence_dust"
+    },
+    "T": {
+      "item": "projecte:transmutation_tablet"
+    },
+    "F": {
+      "item": "fluidemc:fluid_table"
+    }
+  },
+  "pattern": [
+    "LMH",
+    "TFT",
+    "HML"
+  ],
+  "result": {
+    "item": "fluidemc:fluid_link"
+  },
+  "show_notification": true
+}

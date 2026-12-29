@@ -1,0 +1,83 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0,8)'
+    id 'net.minecraftforge.renamer' version '1.1.8+' // Minecraft 1.20.1 uses SRG names at runtime
+}
+
+version = "$minecraft_version-$mod_version"
+group = mod_group_id
+base.archivesName = mod_id
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+// ProjectE's API source (MIT, see src/projecteApi) is only here to compile against. The jar task below leaves it out.
+sourceSets.main.java.srcDir 'src/projecteApi/java'
+
+minecraft {
+    mappings channel: mapping_channel, version: minecraft_version
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:$minecraft_version-$forge_version")
+}
+
+tasks.named('processResources', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version_range: minecraft_version_range,
+            forge_version_range: forge_version_range,
+            loader_version_range: loader_version_range,
+            projecte_version_range: projecte_version_range,
+            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+            mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.property('replaceProperties', replaceProperties)
+
+    filesMatching('META-INF/mods.toml') {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar) {
+    exclude 'moze_intel/**'
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_id,
+                'Specification-Vendor'  : mod_authors,
+                'Specification-Version' : '1',
+                'Implementation-Title'  : mod_name,
+                'Implementation-Version': mod_version,
+                'Implementation-Vendor' : mod_authors
+        ])
+    }
+    archiveClassifier = 'unobfuscated'
+    // Not in build/libs, so the only jar in there is the one to use
+    destinationDirectory = layout.buildDirectory.dir('intermediates')
+}
+
+// The renamer below has to see ProjectE's classes. Without them it can't tell that our machine's load and save methods
+// belong to Minecraft, and it would leave them with the wrong name.
+var projecteApiJar = tasks.register('projecteApiJar', Jar) {
+    from sourceSets.main.output
+    include 'moze_intel/**'
+    archiveClassifier = 'projecte-api'
+    destinationDirectory = layout.buildDirectory.dir('intermediates')
+}
+
+// Renames Minecraft's methods to the names the real game uses. This makes the jar that goes in the mods folder.
+renamer.mappings.from minecraft.dependency.toSrgFile
+renamer.classes(tasks.named('jar', Jar)) {
+    archiveClassifier = ''
+    libraries.setFrom(sourceSets.main.compileClasspath, projecteApiJar)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

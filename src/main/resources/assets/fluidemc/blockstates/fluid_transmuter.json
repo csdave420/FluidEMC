@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "fluidemc:block/fluid_transmuter"
+    },
+    "lit=true": {
+      "model": "fluidemc:block/fluid_transmuter_lit"
+    }
+  }
+}
